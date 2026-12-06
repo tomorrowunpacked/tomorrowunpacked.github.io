@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+    <title id="title">Agreement and correctness ask different questions</title><desc id="desc">The deliberately invented example gives the same incorrect city twice. An external reference establishes that Paris, not Lyon, is France’s capital. A useful correction method must account for repairs, regressions, missed errors and cost.</desc>
+    <rect width="1200" height="500" fill="#f2ece3"/><g font-family="Arial, Helvetica, sans-serif" fill="#242326">
+    <text x="40" y="47" font-size="15" letter-spacing="3" font-weight="700">TOMORROW UNPACKED / VISUAL EXPLAINER</text>
+    <rect x="40" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="94" cy="145" r="27" fill="#242326"/>
+        <text x="94" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">01</text>
+        <text x="68" y="213" font-size="23" font-weight="700">Compare the answers</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="68" dy="29">The deliberately invented example</tspan><tspan x="68" dy="29">gives the same incorrect city</tspan><tspan x="68" dy="29">twice.</tspan></text><rect x="420" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="474" cy="145" r="27" fill="#f66c59"/>
+        <text x="474" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">02</text>
+        <text x="448" y="213" font-size="23" font-weight="700">Check a reference</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="448" dy="29">An external reference establishes</tspan><tspan x="448" dy="29">that Paris, not Lyon, is France’s</tspan><tspan x="448" dy="29">capital.</tspan></text><rect x="800" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="854" cy="145" r="27" fill="#242326"/>
+        <text x="854" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">03</text>
+        <text x="828" y="213" font-size="23" font-weight="700">Evaluate the recheck</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="828" dy="29">A useful correction method must</tspan><tspan x="828" dy="29">account for repairs, regressions,</tspan><tspan x="828" dy="29">missed errors and cost.</tspan></text><text x="40" y="467" font-size="15" fill="#625d57">A conceptual explanation · not measured results</text></g></svg>

@@ -1,0 +1,23 @@
+.state-lab{margin:2rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid var(--line,#777);border-radius:18px;background:var(--panel,transparent);font-family:var(--sans,Arial,sans-serif);line-height:1.6}
+.state-lab [hidden]{display:none!important}
+.state-lab h3{margin-top:0;font-size:clamp(1.3rem,3vw,1.65rem)}
+.state-lab label{display:block;font-weight:700;margin:1rem 0 .5rem}
+.state-lab select{width:100%;max-width:100%;padding:.8rem;font:inherit;color:inherit;background:var(--paper,#25282a);border:1px solid var(--line,#777);border-radius:8px}
+.state-lab ol{padding-left:1.8rem;margin:1.2rem 0}
+.state-lab li{padding:.35rem .5rem;line-height:1.5;border-left:3px solid transparent}
+.state-lab .state-done{font-weight:600}
+.state-lab .state-current{border-left-color:var(--accent,#ff806e);background:rgba(255,111,97,.08)}
+.state-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.1rem 0}
+.state-rooms>div{padding:.8rem .4rem;border:1px solid var(--line,#777);border-radius:8px;text-align:center}
+.state-rooms dt{font-size:.85rem;font-weight:600}.state-rooms dd{margin:.3rem 0 0;font-size:clamp(.9rem,2vw,1.3rem);font-weight:700}
+.state-rooms .state-changed{border-color:var(--accent,#ff806e);box-shadow:inset 0 -3px var(--accent,#ff806e)}
+.state-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.state-buttons button{padding:.7rem 1rem;min-height:44px;font:inherit;font-size:.9rem;font-weight:650;color:inherit;background:transparent;border:1px solid var(--line,#777);border-radius:8px;cursor:pointer}
+.state-buttons button:disabled{opacity:.4;cursor:default}
+.state-lab :focus-visible{outline:3px solid var(--accent,#ff806e);outline-offset:3px}
+.state-status{min-height:4.5em;font-weight:650}.state-conclusion{border-top:1px solid var(--line,#777);padding-top:1rem}
+.state-lab .state-note{font-size:.9rem}
+.state-table-wrap{overflow-x:auto;margin:1rem 0}.state-table-wrap table{width:100%;font-size:.88rem;border-collapse:collapse}
+.state-table-wrap th,.state-table-wrap td{padding:.6rem .4rem!important;text-align:left;white-space:normal!important;min-width:0!important}
+.state-table-wrap caption{font-weight:700;text-align:left;padding-bottom:.6rem}
+@media(max-width:420px){.state-rooms{grid-template-columns:1fr}.state-rooms>div{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:.6rem .8rem}.state-rooms dd{margin:0}.state-lab{padding:1rem}.state-status{min-height:6em}}

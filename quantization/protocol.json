@@ -1,0 +1,12 @@
+{
+ "status": "frozen_before_first_run",
+ "purpose": "Synthetic educational demonstration, not an LLM evaluation or a compression/runtime benchmark",
+ "dataset": {"train_seed": 20261104, "test_seed": 20261105, "train_n": 1200, "test_n": 4000, "inputs": "independent uniform [-1,1] for each of two inputs", "label": "1 if x2 > 0.5*sin(3*x1), otherwise 0", "noise": "none"},
+ "architecture": {"layers": [2,16,1], "hidden": "tanh", "output": "sigmoid", "prediction": "class 1 when output logit >= 0", "dtype": "float64"},
+ "training": {"initialization_seeds": [7,11,19,23,31], "weight_initialization": "independent normal with std sqrt(1/fan_in)", "bias_initialization": "zero", "optimizer": "Adam, beta1=.9, beta2=.999, epsilon=1e-8", "learning_rate": 0.02, "epochs": 1600, "loss": "binary cross-entropy", "batch": "full training dataset", "early_stopping": false, "tuning_on_test": false},
+ "quantization": {"bits": [8,4,3,2], "Q": "2^(bits-1)-1", "scale": "max(abs(W))/Q independently for each of the two weight matrices", "operation": "clip(rint(W/scale),-Q,Q)*scale; rint ties-to-even", "biases": "unchanged", "activations": "unchanged float64", "fine_tuning": false, "storage": "reconstructed float64, no bitpacking or integer kernels", "zero_tensor_rule": "leave zero"},
+ "metrics": ["test correctness against noiseless synthetic labels", "test prediction disagreement with same seed float baseline", "changed labels for near points abs(baseline logit)<=.5", "changed labels for far points abs(baseline logit)>.5", "wrong-to-right flips", "right-to-wrong flips"],
+ "reporting": "All 5 seeds and all 4 precisions; unweighted mean and min/max across seeds; descriptive only, no significance/generalization inference",
+ "visual": {"representative_seed": 7, "selection_rule": "first predeclared seed, not best performer", "grid": "81 by 81 over [-1,1]^2", "weight_to_trace": "W1[0,0]", "example_inputs": "test point closest to baseline decision threshold and test point with largest absolute baseline logit; selection is illustrative, not evaluation", "truth_boundary": "x2=0.5*sin(3*x1)"},
+ "runtime": "local CPU only; NumPy; 1 numerical library thread; no external models or paid APIs; stop and document if >120seconds"
+}

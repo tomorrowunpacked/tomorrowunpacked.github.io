@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "model_tested": false,
+  "copy_semantics": "Copy the source room at the time of the instruction; no live link.",
+  "events": [
+    "Keynote",
+    "Workshop",
+    "Panel"
+  ],
+  "scenarios": [
+    {
+      "id": "original",
+      "name": "Original order",
+      "operations": [
+        {
+          "op": "set",
+          "target": "Keynote",
+          "room": "Cedar",
+          "text": "Assign Keynote to Cedar."
+        },
+        {
+          "op": "copy",
+          "target": "Workshop",
+          "source": "Keynote",
+          "text": "Copy Keynote's current room to Workshop."
+        },
+        {
+          "op": "set",
+          "target": "Keynote",
+          "room": "Birch",
+          "text": "Move Keynote to Birch."
+        },
+        {
+          "op": "copy",
+          "target": "Panel",
+          "source": "Workshop",
+          "text": "Copy Workshop's current room to Panel."
+        },
+        {
+          "op": "set",
+          "target": "Workshop",
+          "room": "Elm",
+          "text": "Move Workshop to Elm."
+        }
+      ],
+      "states": [
+        {
+          "Keynote": null,
+          "Workshop": null,
+          "Panel": null
+        },
+        {
+          "Keynote": "Cedar",
+          "Workshop": null,
+          "Panel": null
+        },
+        {
+          "Keynote": "Cedar",
+          "Workshop": "Cedar",
+          "Panel": null
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Cedar",
+          "Panel": null
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Cedar",
+          "Panel": "Cedar"
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Elm",
+          "Panel": "Cedar"
+        }
+      ]
+    },
+    {
+      "id": "earlier",
+      "name": "Move Keynote earlier",
+      "operations": [
+        {
+          "op": "set",
+          "target": "Keynote",
+          "room": "Cedar",
+          "text": "Assign Keynote to Cedar."
+        },
+        {
+          "op": "set",
+          "target": "Keynote",
+          "room": "Birch",
+          "text": "Move Keynote to Birch."
+        },
+        {
+          "op": "copy",
+          "target": "Workshop",
+          "source": "Keynote",
+          "text": "Copy Keynote's current room to Workshop."
+        },
+        {
+          "op": "copy",
+          "target": "Panel",
+          "source": "Workshop",
+          "text": "Copy Workshop's current room to Panel."
+        },
+        {
+          "op": "set",
+          "target": "Workshop",
+          "room": "Elm",
+          "text": "Move Workshop to Elm."
+        }
+      ],
+      "states": [
+        {
+          "Keynote": null,
+          "Workshop": null,
+          "Panel": null
+        },
+        {
+          "Keynote": "Cedar",
+          "Workshop": null,
+          "Panel": null
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": null,
+          "Panel": null
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Birch",
+          "Panel": null
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Birch",
+          "Panel": "Birch"
+        },
+        {
+          "Keynote": "Birch",
+          "Workshop": "Elm",
+          "Panel": "Birch"
+        }
+      ]
+    }
+  ]
+}

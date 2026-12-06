@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+    <title id="title">From a request to an observation</title><desc id="desc">A natural-language request can connect to software that steers and prepares the telescope. Processing turns incoming measurements into a result that researchers can inspect. A promising pattern still needs evidence about what produced it.</desc>
+    <rect width="1200" height="500" fill="#f2ece3"/><g font-family="Arial, Helvetica, sans-serif" fill="#242326">
+    <text x="40" y="47" font-size="15" letter-spacing="3" font-weight="700">TOMORROW UNPACKED / VISUAL EXPLAINER</text>
+    <rect x="40" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="94" cy="145" r="27" fill="#242326"/>
+        <text x="94" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">01</text>
+        <text x="68" y="213" font-size="23" font-weight="700">Operate the instrument</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="68" dy="29">A natural-language request can</tspan><tspan x="68" dy="29">connect to software that steers</tspan><tspan x="68" dy="29">and prepares the telescope.</tspan></text><rect x="420" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="474" cy="145" r="27" fill="#f66c59"/>
+        <text x="474" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">02</text>
+        <text x="448" y="213" font-size="23" font-weight="700">Process the measurements</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="448" dy="29">Processing turns incoming</tspan><tspan x="448" dy="29">measurements into a result that</tspan><tspan x="448" dy="29">researchers can inspect.</tspan></text><rect x="800" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="854" cy="145" r="27" fill="#242326"/>
+        <text x="854" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">03</text>
+        <text x="828" y="213" font-size="23" font-weight="700">Investigate the source</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="828" dy="29">A promising pattern still needs</tspan><tspan x="828" dy="29">evidence about what produced it.</tspan></text><text x="40" y="467" font-size="15" fill="#625d57">A conceptual explanation · not measured results</text></g></svg>

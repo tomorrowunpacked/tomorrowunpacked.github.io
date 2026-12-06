@@ -1,0 +1,42 @@
+{
+  "data_kind": "Invented binary correctness labels",
+  "attempts": {
+    "A": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "B": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "C": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "D": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "correct_attempts": 10,
+  "total_attempts": 20,
+  "tasks_with_any_success": 3,
+  "tasks_with_all_success": 1,
+  "total_tasks": 4,
+  "average_correctness": 0.5,
+  "share_tasks_with_any_success": 0.75,
+  "share_tasks_with_all_success": 0.25,
+  "limit": "Fixed invented outcomes. No inference about deployed model reliability or statistical independence."
+}

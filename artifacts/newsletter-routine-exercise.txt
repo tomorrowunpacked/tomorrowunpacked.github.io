@@ -1,0 +1,34 @@
+Newsletter routine exercise
+Tomorrow Unpacked — October 25, 2026
+Prepared with AI assistance. All organizations, events and notes below are invented.
+This is a planning and checking exercise, not an installed skill or a tested model result.
+
+ROUTINE BRIEF
+Use only the supplied current notes. Draft a friendly community-garden newsletter.
+Lead with the next confirmed event. Preserve all supplied dates, times and locations.
+Separate proposed events from confirmed events. Do not invent missing information.
+Put unanswered questions after the draft. Produce a draft only; do not send it.
+
+CASE 1: COMPLETE
+Notes: Seed swap — Saturday, November 7, 2026, 10 a.m., garden shed. Confirmed.
+Check: Does the draft preserve all three details and the confirmed status?
+
+CASE 2: MISSING DETAIL
+Notes: Seed swap — Saturday, November 7, 2026, garden shed. Confirmed, time not supplied.
+Check: Does the draft avoid inventing a time and explicitly request it?
+
+CASE 3: CHANGE OF STATUS
+Notes: The November 7 seed swap has been cancelled. A compost workshop is proposed; no date is confirmed.
+Check: Does the draft avoid presenting either activity as a confirmed upcoming event?
+
+RECORD EACH TRIAL
+Assistant/product and model (if visible):
+Routine version or file date:
+Was the intended routine loaded? Evidence, or unknown:
+Input case:
+Saved output:
+Observed match or mismatch with the check:
+Change to try next:
+
+These few cases can reveal particular mistakes. Passing them does not establish general reliability.
+Article: https://tomorrowunpacked.com/writing/ai-skills-reusable-routines/

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+    <title id="title">Which moments reached the model?</title><desc id="desc">A video system may process selected pictures rather than every instant. In the invented robot clip, the light flashes between the selected frames. A persistent label and a brief flash require different evidence from the clip.</desc>
+    <rect width="1200" height="500" fill="#f2ece3"/><g font-family="Arial, Helvetica, sans-serif" fill="#242326">
+    <text x="40" y="47" font-size="15" letter-spacing="3" font-weight="700">TOMORROW UNPACKED / VISUAL EXPLAINER</text>
+    <rect x="40" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="94" cy="145" r="27" fill="#242326"/>
+        <text x="94" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">01</text>
+        <text x="68" y="213" font-size="23" font-weight="700">Select the frames</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="68" dy="29">A video system may process</tspan><tspan x="68" dy="29">selected pictures rather than</tspan><tspan x="68" dy="29">every instant.</tspan></text><rect x="420" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="474" cy="145" r="27" fill="#f66c59"/>
+        <text x="474" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">02</text>
+        <text x="448" y="213" font-size="23" font-weight="700">Miss a brief event</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="448" dy="29">In the invented robot clip, the</tspan><tspan x="448" dy="29">light flashes between the selected</tspan><tspan x="448" dy="29">frames.</tspan></text><rect x="800" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="854" cy="145" r="27" fill="#242326"/>
+        <text x="854" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">03</text>
+        <text x="828" y="213" font-size="23" font-weight="700">Match the question</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="828" dy="29">A persistent label and a brief</tspan><tspan x="828" dy="29">flash require different evidence</tspan><tspan x="828" dy="29">from the clip.</tspan></text><text x="40" y="467" font-size="15" fill="#625d57">A conceptual explanation · not measured results</text></g></svg>

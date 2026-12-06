@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "title": "A workspace checkpoint and a separate message record",
+  "kind": "invented deterministic teaching example",
+  "real_messages_sent": 0,
+  "ai_models_tested": 0,
+  "runtime_products_tested": [],
+  "assumptions": [
+    "Only the local workspace is restored.",
+    "The service retains deliveries and deduplication keys outside that checkpoint.",
+    "Requests are processed sequentially; acceptance and key registration are atomic in this toy service.",
+    "Keys do not expire, and a stable key denotes the same logical action and message.",
+    "The service has no cancellation or recall operation in this example."
+  ],
+  "limits": [
+    "This is not a Substrate or Mistral implementation or test.",
+    "Real services differ in retry, retention, concurrency, deduplication and cancellation behavior.",
+    "Stable keys prevent a duplicate only when the receiving service enforces their semantics.",
+    "A stable key cannot unsend a message or turn incorrect content into correct content.",
+    "These results do not establish universal exactly-once delivery."
+  ],
+  "scenarios": [
+    {
+      "id": "before_effect__blind",
+      "failure_position": "before_effect",
+      "retry_mode": "blind",
+      "checkpoint": {
+        "draft": "The workshop starts at 10.",
+        "logical_action_id": "notice-001",
+        "sent": false,
+        "receipt": null
+      },
+      "initial_request_key": null,
+      "retry_request_key": null,
+      "steps": [
+        {
+          "step": 1,
+          "phase": "checkpoint_saved",
+          "explanation": "Save the local draft with sent:false.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 2,
+          "phase": "send_requested",
+          "explanation": "Begin the logical send; no local acknowledgement has been recorded.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 3,
+          "phase": "effect_not_applied",
+          "explanation": "The simulated failure happens before the service accepts a message.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": false
+        },
+        {
+          "step": 4,
+          "phase": "local_process_lost",
+          "explanation": "The local process is unavailable; the service record remains.",
+          "workspace": null,
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 5,
+          "phase": "checkpoint_restored",
+          "explanation": "Restore only the local checkpoint. Its sent:false says nothing about remote delivery.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 6,
+          "phase": "retry_processed",
+          "explanation": "The service accepts another message for this request.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": true
+        },
+        {
+          "step": 7,
+          "phase": "local_acknowledgement_recorded",
+          "explanation": "Now record the returned receipt in the local workspace.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": true,
+            "receipt": "message-001"
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        }
+      ],
+      "final_message_count": 1,
+      "final_receipt": "message-001"
+    },
+    {
+      "id": "after_effect__blind",
+      "failure_position": "after_effect",
+      "retry_mode": "blind",
+      "checkpoint": {
+        "draft": "The workshop starts at 10.",
+        "logical_action_id": "notice-001",
+        "sent": false,
+        "receipt": null
+      },
+      "initial_request_key": null,
+      "retry_request_key": null,
+      "steps": [
+        {
+          "step": 1,
+          "phase": "checkpoint_saved",
+          "explanation": "Save the local draft with sent:false.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 2,
+          "phase": "send_requested",
+          "explanation": "Begin the logical send; no local acknowledgement has been recorded.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 3,
+          "phase": "effect_applied",
+          "explanation": "The service accepts one message, but the local acknowledgement is absent.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": true
+        },
+        {
+          "step": 4,
+          "phase": "local_process_lost",
+          "explanation": "The local process is unavailable; the service record remains.",
+          "workspace": null,
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 5,
+          "phase": "checkpoint_restored",
+          "explanation": "Restore only the local checkpoint. Its sent:false says nothing about remote delivery.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 6,
+          "phase": "retry_processed",
+          "explanation": "The service accepts another message for this request.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              },
+              {
+                "receipt": "message-002",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 2
+          },
+          "request_key": null,
+          "new_message": true
+        },
+        {
+          "step": 7,
+          "phase": "local_acknowledgement_recorded",
+          "explanation": "Now record the returned receipt in the local workspace.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": true,
+            "receipt": "message-002"
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              },
+              {
+                "receipt": "message-002",
+                "text": "The workshop starts at 10.",
+                "request_key": null
+              }
+            ],
+            "remembered_keys": {},
+            "message_count": 2
+          },
+          "request_key": null,
+          "new_message": null
+        }
+      ],
+      "final_message_count": 2,
+      "final_receipt": "message-002"
+    },
+    {
+      "id": "before_effect__stable_key",
+      "failure_position": "before_effect",
+      "retry_mode": "stable_key",
+      "checkpoint": {
+        "draft": "The workshop starts at 10.",
+        "logical_action_id": "notice-001",
+        "sent": false,
+        "receipt": null
+      },
+      "initial_request_key": "notice-001",
+      "retry_request_key": "notice-001",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "checkpoint_saved",
+          "explanation": "Save the local draft with sent:false.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 2,
+          "phase": "send_requested",
+          "explanation": "Begin the logical send; no local acknowledgement has been recorded.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": "notice-001",
+          "new_message": null
+        },
+        {
+          "step": 3,
+          "phase": "effect_not_applied",
+          "explanation": "The simulated failure happens before the service accepts a message.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": "notice-001",
+          "new_message": false
+        },
+        {
+          "step": 4,
+          "phase": "local_process_lost",
+          "explanation": "The local process is unavailable; the service record remains.",
+          "workspace": null,
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 5,
+          "phase": "checkpoint_restored",
+          "explanation": "Restore only the local checkpoint. Its sent:false says nothing about remote delivery.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 6,
+          "phase": "retry_processed",
+          "explanation": "The service accepts another message for this request.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": true
+        },
+        {
+          "step": 7,
+          "phase": "local_acknowledgement_recorded",
+          "explanation": "Now record the returned receipt in the local workspace.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": true,
+            "receipt": "message-001"
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": null
+        }
+      ],
+      "final_message_count": 1,
+      "final_receipt": "message-001"
+    },
+    {
+      "id": "after_effect__stable_key",
+      "failure_position": "after_effect",
+      "retry_mode": "stable_key",
+      "checkpoint": {
+        "draft": "The workshop starts at 10.",
+        "logical_action_id": "notice-001",
+        "sent": false,
+        "receipt": null
+      },
+      "initial_request_key": "notice-001",
+      "retry_request_key": "notice-001",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "checkpoint_saved",
+          "explanation": "Save the local draft with sent:false.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 2,
+          "phase": "send_requested",
+          "explanation": "Begin the logical send; no local acknowledgement has been recorded.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": "notice-001",
+          "new_message": null
+        },
+        {
+          "step": 3,
+          "phase": "effect_applied",
+          "explanation": "The service accepts one message, but the local acknowledgement is absent.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": true
+        },
+        {
+          "step": 4,
+          "phase": "local_process_lost",
+          "explanation": "The local process is unavailable; the service record remains.",
+          "workspace": null,
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 5,
+          "phase": "checkpoint_restored",
+          "explanation": "Restore only the local checkpoint. Its sent:false says nothing about remote delivery.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 6,
+          "phase": "retry_processed",
+          "explanation": "The service recognizes the stable key and returns the existing receipt.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": false
+        },
+        {
+          "step": 7,
+          "phase": "local_acknowledgement_recorded",
+          "explanation": "Now record the returned receipt in the local workspace.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": true,
+            "receipt": "message-001"
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": null
+        }
+      ],
+      "final_message_count": 1,
+      "final_receipt": "message-001"
+    },
+    {
+      "id": "after_effect__changed_key",
+      "failure_position": "after_effect",
+      "retry_mode": "changed_key",
+      "checkpoint": {
+        "draft": "The workshop starts at 10.",
+        "logical_action_id": "notice-001",
+        "sent": false,
+        "receipt": null
+      },
+      "initial_request_key": "notice-001",
+      "retry_request_key": "notice-retry-002",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "checkpoint_saved",
+          "explanation": "Save the local draft with sent:false.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 2,
+          "phase": "send_requested",
+          "explanation": "Begin the logical send; no local acknowledgement has been recorded.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [],
+            "remembered_keys": {},
+            "message_count": 0
+          },
+          "request_key": "notice-001",
+          "new_message": null
+        },
+        {
+          "step": 3,
+          "phase": "effect_applied",
+          "explanation": "The service accepts one message, but the local acknowledgement is absent.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": "notice-001",
+          "new_message": true
+        },
+        {
+          "step": 4,
+          "phase": "local_process_lost",
+          "explanation": "The local process is unavailable; the service record remains.",
+          "workspace": null,
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 5,
+          "phase": "checkpoint_restored",
+          "explanation": "Restore only the local checkpoint. Its sent:false says nothing about remote delivery.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              }
+            },
+            "message_count": 1
+          },
+          "request_key": null,
+          "new_message": null
+        },
+        {
+          "step": 6,
+          "phase": "retry_processed",
+          "explanation": "The service accepts another message for this request.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": false,
+            "receipt": null
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              },
+              {
+                "receipt": "message-002",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-retry-002"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              },
+              "notice-retry-002": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-002"
+              }
+            },
+            "message_count": 2
+          },
+          "request_key": "notice-retry-002",
+          "new_message": true
+        },
+        {
+          "step": 7,
+          "phase": "local_acknowledgement_recorded",
+          "explanation": "Now record the returned receipt in the local workspace.",
+          "workspace": {
+            "draft": "The workshop starts at 10.",
+            "logical_action_id": "notice-001",
+            "sent": true,
+            "receipt": "message-002"
+          },
+          "service": {
+            "deliveries": [
+              {
+                "receipt": "message-001",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-001"
+              },
+              {
+                "receipt": "message-002",
+                "text": "The workshop starts at 10.",
+                "request_key": "notice-retry-002"
+              }
+            ],
+            "remembered_keys": {
+              "notice-001": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-001"
+              },
+              "notice-retry-002": {
+                "text": "The workshop starts at 10.",
+                "receipt": "message-002"
+              }
+            },
+            "message_count": 2
+          },
+          "request_key": "notice-retry-002",
+          "new_message": null
+        }
+      ],
+      "final_message_count": 2,
+      "final_receipt": "message-002"
+    }
+  ]
+}

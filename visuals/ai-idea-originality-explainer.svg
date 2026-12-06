@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+    <title id="title">Make an originality judgment inspectable</title><desc id="desc">Ask which existing approaches are closest to the proposed idea. Identify what the proposal changes relative to those approaches. A judging prompt and its answer key can affect what an originality verdict means.</desc>
+    <rect width="1200" height="500" fill="#f2ece3"/><g font-family="Arial, Helvetica, sans-serif" fill="#242326">
+    <text x="40" y="47" font-size="15" letter-spacing="3" font-weight="700">TOMORROW UNPACKED / VISUAL EXPLAINER</text>
+    <rect x="40" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="94" cy="145" r="27" fill="#242326"/>
+        <text x="94" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">01</text>
+        <text x="68" y="213" font-size="23" font-weight="700">Find close work</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="68" dy="29">Ask which existing approaches are</tspan><tspan x="68" dy="29">closest to the proposed idea.</tspan></text><rect x="420" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="474" cy="145" r="27" fill="#f66c59"/>
+        <text x="474" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">02</text>
+        <text x="448" y="213" font-size="23" font-weight="700">Compare the differences</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="448" dy="29">Identify what the proposal changes</tspan><tspan x="448" dy="29">relative to those approaches.</tspan></text><rect x="800" y="88" width="360" height="330" rx="22" fill="#fffaf4" stroke="#d7cdc1"/>
+        <circle cx="854" cy="145" r="27" fill="#242326"/>
+        <text x="854" y="153" text-anchor="middle" fill="#fffaf4" font-size="22" font-weight="700">03</text>
+        <text x="828" y="213" font-size="23" font-weight="700">Inspect the assumptions</text>
+        <text y="239" font-size="18" fill="#4c4947"><tspan x="828" dy="29">A judging prompt and its answer</tspan><tspan x="828" dy="29">key can affect what an originality</tspan><tspan x="828" dy="29">verdict means.</tspan></text><text x="40" y="467" font-size="15" fill="#625d57">A conceptual explanation · not measured results</text></g></svg>

@@ -1,0 +1,6 @@
+.rewind-table{overflow-x:auto;margin:1.6rem 0;border:1px solid var(--line);border-radius:12px}
+.rewind-table table{border-collapse:collapse;width:100%;min-width:530px;font-size:.94rem;line-height:1.5}
+.rewind-table caption{text-align:left;padding:1rem;font-weight:700}
+.rewind-table th,.rewind-table td{text-align:left;padding:.8rem;border-top:1px solid var(--line);vertical-align:top}
+.rewind-table th:first-child{width:38%}
+.rewind-table:focus-visible{outline:3px solid currentColor;outline-offset:4px}

@@ -1,0 +1,18 @@
+series,member,track_count,source_url
+Coarse climate model,0,15,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_0.csv
+Coarse climate model,1,20,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_1.csv
+Coarse climate model,2,16,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_2.csv
+Coarse climate model,3,19,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_3.csv
+Coarse climate model,4,13,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_4.csv
+Coarse climate model,5,14,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_5.csv
+Coarse climate model,6,23,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_6.csv
+Coarse climate model,7,18,https://storage.googleapis.com/genfocal/results/cyclones/lens2_nao_tracks_aso2010s/member_7.csv
+GenFocal,0,76,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_0.csv
+GenFocal,1,73,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_1.csv
+GenFocal,2,71,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_2.csv
+GenFocal,3,71,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_3.csv
+GenFocal,4,65,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_4.csv
+GenFocal,5,72,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_5.csv
+GenFocal,6,71,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_6.csv
+GenFocal,7,72,https://storage.googleapis.com/genfocal/results/cyclones/genfocal_filtered_nao_tracks_aso2010s/member_7.csv
+ERA5 reanalysis,0,78,https://storage.googleapis.com/genfocal/results/cyclones/era5_reference_nao_tracks_aso2010s/member_0.csv

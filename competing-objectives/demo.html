@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which invented commute qualifies?</title>
+<style>
+body{font:1.1rem/1.6 system-ui;color:#f4efe6;background:#242321;margin:0;padding:1.5rem}
+main{max-width:44rem;margin:auto} label{display:block;margin:1rem 0}
+input[type=range]{width:100%}table{font-size:clamp(.75rem,3vw,1rem);border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.35rem;border-bottom:1px solid #84746a}
+output{font-weight:bold;color:#ffaf9e}caption{text-align:left}
+</style>
+<main>
+<h1>Which commute qualifies?</h1>
+<p>Invented data. Choose the shortest journey after applying both requirements.</p>
+<label for="budget">Monthly budget <output id="amount">$120</output></label>
+<input id="budget" type="range" min="60" max="200" step="10" value="120">
+<label><input id="access" type="checkbox" checked> Require step-free access</label>
+<p id="result" role="status">Route B qualifies and takes 40 minutes.</p>
+<table>
+<caption>All four invented routes</caption>
+<thead><tr><th>Route</th><th>Minutes</th><th>Monthly cost</th><th>Transfers</th><th>Step-free</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>30</td><td>$180</td><td>0</td><td>Yes</td></tr>
+<tr><th>B</th><td>40</td><td>$100</td><td>1</td><td>Yes</td></tr>
+<tr><th>C</th><td>50</td><td>$80</td><td>0</td><td>No</td></tr>
+<tr><th>D</th><td>55</td><td>$120</td><td>2</td><td>No</td></tr>
+</tbody></table>
+<noscript><p>With step-free access required, a $200 budget selects A, $120 selects B and $90 leaves no qualifying route. Without the access requirement, $90 selects C.</p></noscript>
+</main>
+<script>
+const routes=[
+ {name:"A",minutes:30,cost:180,stepFree:true},
+ {name:"B",minutes:40,cost:100,stepFree:true},
+ {name:"C",minutes:50,cost:80,stepFree:false},
+ {name:"D",minutes:55,cost:120,stepFree:false}
+];
+const budget=document.getElementById("budget");
+const access=document.getElementById("access");
+function update(){
+ document.getElementById("amount").textContent="$"+budget.value;
+ const eligible=routes.filter(route=>route.cost<=Number(budget.value)&&(!access.checked||route.stepFree));
+ const best=eligible.sort((a,b)=>a.minutes-b.minutes)[0];
+ document.getElementById("result").textContent=best
+  ? "Route "+best.name+" qualifies and takes "+best.minutes+" minutes."
+  : "No route meets both requirements.";
+}
+budget.addEventListener("input",update);
+access.addEventListener("change",update);
+update();
+</script>
+</html>
